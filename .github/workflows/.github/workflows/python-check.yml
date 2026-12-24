@@ -1,0 +1,31 @@
+name: Python Network Scanner CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Python Code Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python Syntax
+        run: python -m compileall -q network_scanner.py
+
+      - name: Test Command Line
+        run: python network_scanner.py --help
+
+      - name: Workflow Completed
+        run: echo "Checks completed successfully!"
